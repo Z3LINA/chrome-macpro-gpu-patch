@@ -15,6 +15,7 @@ static const char *kInjectedFlags[] = {
     "--disable-gpu-memory-buffer-compositor-resources",
     "--disable-gpu-memory-buffer-video-frames",
     "--disable-video-capture-use-gpu-memory-buffer",
+    "--disable-accelerated-video-decode",
     "--disable-accelerated-2d-canvas",
     "--disable-partial-raster",
 };

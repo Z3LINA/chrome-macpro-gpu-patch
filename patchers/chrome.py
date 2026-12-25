@@ -75,7 +75,8 @@ class ChromePatcher(ChromiumPatcher):
         except OSError:
             return False
         required = (b"--disable-partial-raster", b"--disable-video-capture-use-gpu-memory-buffer",
-                    b"ScreenCaptureKitMacScreen", b"LensOverlay")
+                    b"ScreenCaptureKitMacScreen", b"LensOverlay",
+                    b"--disable-accelerated-video-decode")
         if not all(flag in content for flag in required):
             return False
         return self._signed_locally(launcher_path)

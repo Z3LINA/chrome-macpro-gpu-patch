@@ -18,6 +18,7 @@
 Changes Google Chrome only. Tested on a single Mac with Chrome 159.0.8154.113.
 Patch choices and launcher flags come from Browser-GPU-Terminal v14, shared on Reddit.
 Also applies the upstream webcam, screen-share (Patch 8) and rainbow/blur fixes. Patch 6 is still skipped.
+Hardware video decoding is turned off to fix green video (seen on Amazon), so video uses more CPU.
 
 To install this version, quit Chrome, then run:
 
