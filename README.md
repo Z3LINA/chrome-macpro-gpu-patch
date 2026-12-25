@@ -17,7 +17,19 @@
 ## Chrome 159 fork
 Changes Google Chrome only. Tested on a single Mac with Chrome 159.0.8154.113.
 Patch choices and launcher flags come from Browser-GPU-Terminal v14, shared on Reddit.
-The newer webcam, screen-share and rainbow/blur fixes are not applied to Chrome here.
+Also applies the upstream webcam, screen-share (Patch 8) and rainbow/blur fixes. Patch 6 is still skipped.
+
+To install this version, quit Chrome, then run:
+
+```
+git clone -b chrome-159 https://github.com/Z3LINA/chrome-macpro-gpu-patch.git
+cd chrome-macpro-gpu-patch
+python3 patch.py chrome --force
+```
+
+The install steps further down download the original project, not this version. Do not use `--update` or the original release ZIPs, as they do not include these changes.
+
+**Use at your own risk.** This modifies Chrome, replaces Google's signature with a local one and removes a GPU sandbox check, which lowers browser security. A Chrome update can undo it. To undo it yourself, run `python3 patch.py chrome --restore`.
 
 ## 📖 Overview
 

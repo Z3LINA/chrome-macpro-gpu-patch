@@ -24,7 +24,8 @@ class ChromePatcher(ChromiumPatcher):
     backup_base_dir = "~/.chrome_macpro_backups"
 
     # --- Chrome only: use the patch set and launcher flags that worked in
-    # Browser-GPU-Terminal v14 on Chrome 159.0.8154.113 (apply 5; skip 6 and 8). ---
+    # Browser-GPU-Terminal v14 on Chrome 159.0.8154.113 (apply 5; skip 6).
+    # Patch 8 and the webcam, screen-share and LensOverlay flags come from upstream. ---
 
     def get_patches(self, version):
         def patch_p5_factory_target(data: bytearray):
@@ -55,7 +56,7 @@ class ChromePatcher(ChromiumPatcher):
 
         chosen = []
         for name, func in super().get_patches(version):
-            if name.startswith(("Patch 6", "Patch 8")):
+            if name.startswith("Patch 6"):
                 continue
             if name.startswith("Patch 5"):
                 func = patch_p5_factory_target
@@ -73,7 +74,9 @@ class ChromePatcher(ChromiumPatcher):
                 content = f.read()
         except OSError:
             return False
-        if b"--disable-partial-raster" not in content or b"ScreenCaptureKitMacScreen" in content:
+        required = (b"--disable-partial-raster", b"--disable-video-capture-use-gpu-memory-buffer",
+                    b"ScreenCaptureKitMacScreen", b"LensOverlay")
+        if not all(flag in content for flag in required):
             return False
         return self._signed_locally(launcher_path)
 
@@ -91,4 +94,5 @@ class ChromePatcher(ChromiumPatcher):
             (b"\x84\xc0\x90\x90\x80\x7d\xb8\x00\x74\xcd" in data)
             and re.search(rb"\x84\xc0\xe9.{4}\x90\x48\xb8\x09\x00\x00\x00\x03\x00", data, re.DOTALL)
             and re.search(rb"\xc7\x83..\x00\x00\xf5\x84\x00\x00\x8a\x45.\x88\x83", data, re.DOTALL)
+            and re.search(rb"\x31\xc0\xc3(?:\xe5|\x90)(?:\x41[\x50-\x57]|[\x50-\x57]){0,4}\x83\x3f\x01\x75", data, re.DOTALL)
         )
